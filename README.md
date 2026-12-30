@@ -139,6 +139,28 @@ python main.py
 
 ---
 
+# Project Structure
+
+```
+main.py            Entry point (python main.py)
+encodra/
+  app.py           Main window and application wiring
+  widgets.py       Drop zone and trim timeline widgets
+  worker.py        FFmpeg subprocess worker thread
+  media.py         ffprobe parsing, presets, command building
+  theme.py         Dark theme stylesheet
+tests/
+  test_media.py    Unit tests for command building (no Qt needed)
+```
+
+Run the tests with:
+
+```bash
+python -m unittest discover tests
+```
+
+---
+
 # Built With
 
 - Python
