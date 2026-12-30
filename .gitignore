@@ -20,3 +20,7 @@ dist/
 *.flac
 *.ogg
 *.wav
+
+# Keep the PyInstaller spec, ignore release zips
+!encodra.spec
+*.zip

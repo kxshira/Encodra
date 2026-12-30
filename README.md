@@ -2,155 +2,110 @@
 
 # Encodra
 
-**Modern FFmpeg GUI built with Python & PyQt6**
+**Encode video, simply.**
 
-A fast, modern, and user-friendly desktop application for encoding, converting, trimming, and previewing media files using FFmpeg.
-
-**Current Version:** `v1.0.0`
-
----
+A fast, modern desktop GUI for FFmpeg — encode, convert, trim, and preview media files without memorizing command-line arguments.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PyQt6](https://img.shields.io/badge/PyQt6-6.x-41CD52?style=for-the-badge&logo=qt&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-Required-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
 ![Version](https://img.shields.io/badge/Version-v1.0.0-blue?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Windows%20%7C%20Linux-555555?style=for-the-badge)
+
+![Encodra main window](assets/screenshot.png)
 
 </div>
 
 ---
 
-# Overview
+## Download
 
-Encodra is a modern graphical interface for **FFmpeg** that focuses on usability while exposing many of FFmpeg's powerful features.
+Pre-built packages for **Windows** and **Linux** are on the
+[Releases page](https://github.com/kxshira/Encodra/releases/latest):
 
-Instead of remembering long command-line arguments, you can configure everything through an intuitive interface and instantly preview the generated FFmpeg command.
+| System | File |
+| --- | --- |
+| Windows (x86_64) | `Encodra-windows-x86_64.zip` |
+| Linux (x86_64) | `Encodra-linux-x86_64.zip` |
 
-This project was built using **Python** and **PyQt6**.
+Extract the zip and run `Encodra.exe` (Windows) or `Encodra` (Linux).
 
----
+> ⚠️ **FFmpeg is required and is not bundled** with the builds. Encodra uses the
+> system `ffmpeg`/`ffprobe` from your PATH and checks for it on startup.
+> Install it first:
+>
+> - **Windows:** `winget install Gyan.FFmpeg` (or `choco install ffmpeg`)
+> - **Linux (Debian/Ubuntu):** `sudo apt install ffmpeg`
+> - **Linux (Arch):** `sudo pacman -S ffmpeg`
+> - **Linux (Fedora):** `sudo dnf install ffmpeg`
 
-# Features
+## Features
 
-## Media
+Encodra guides you through one calm flow — **Source → Preview & Trim → Encode →
+Output & Go** — with everything else tucked into a collapsed *Advanced options*
+section.
 
-- 🎬 Video preview
-- 🎵 Audio support
-- 📂 Drag & Drop file loading
-- 📋 Media information using FFprobe
-
-## Editing
-
-- ✂ Interactive timeline
-- 🎯 In / Out trimming
-- ⏩ Playback controls
-- 🔊 Volume control
-
-## Encoding
-
-- H.264
-- H.265 / HEVC
-- AV1 (SVT-AV1)
-- AV1 (libaom)
-- VP9
-- Copy streams without re-encoding
-
-## Video Options
-
-- CRF encoding
-- Bitrate encoding
-- Resolution scaling
-- FPS conversion
-- Lanczos scaling
-- Custom FFmpeg arguments
-
-## Audio Options
-
-- AAC
-- MP3
-- Opus
-- FLAC
-- Vorbis
-- Audio copy
-- Disable audio
-
-## Output
-
-- MP4
-- MKV
-- WebM
-- AVI
-- MOV
-- GIF
-- MP3
-- FLAC
-- OGG
-- WAV
-
-## Additional Features
-
-- ⚡ Live FFmpeg command generation
-- 📊 Real-time encoding progress
-- 🚀 Encoding speed monitor
-- ⏱ ETA estimation
-- 📈 Bitrate monitoring
+- 🎬 Video preview with playback controls, volume, and an interactive trim timeline (In/Out)
+- 📂 Drag & drop file loading, media info via FFprobe (codec, resolution, duration, size)
+- 🎛 Built-in encoding presets, plus full manual control
+- **Video codecs:** H.264, H.265/HEVC, AV1 (SVT-AV1), AV1 (libaom), VP9, stream copy
+- **Quality:** CRF or bitrate encoding, encoder speed presets, resolution scaling (Lanczos), FPS conversion
+- **Audio codecs:** AAC, MP3, Opus, FLAC, Vorbis, audio copy, or no audio
+- **Output formats:** MP4, MKV, WebM, AVI, MOV, GIF, MP3, FLAC, OGG, WAV
+- ⚡ Live FFmpeg command preview — see exactly what will run, copy it if you like
+- 📊 Real-time progress with speed, ETA, and bitrate monitoring
 - 📦 Encoding queue
-- 🎛 Built-in encoding presets
+- 🔧 Extra custom FFmpeg arguments (video / audio / global) for power users
+- 🌙 Clean dark UI that stays out of your way
 
----
+![Encodra advanced options](assets/screenshot-advanced.png)
 
-# Screenshots
+## Run from source
 
-> Screenshots will be added soon.
-
----
-
-# Requirements
-
-- Python 3.11 or newer
-- FFmpeg installed and available in PATH
-
----
-
-# Installation
-
-Clone the repository
+Requirements: **Python 3.11+** and **FFmpeg** in PATH (see above).
 
 ```bash
-git clone https://github.com/kxshira/encodra.git
-```
+git clone https://github.com/kxshira/Encodra.git
+cd Encodra
 
-Enter the project
+python -m venv .venv
+# Windows:  .venv\Scripts\activate
+# Linux:    source .venv/bin/activate
 
-```bash
-cd encodra
-```
-
-Install dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-Run
-
-```bash
 python main.py
 ```
 
----
+## Build it yourself
 
-# Project Structure
+Builds are made with [PyInstaller](https://pyinstaller.org/) using the included
+`encodra.spec` (onedir layout). FFmpeg is not bundled — see the note above.
+
+```bash
+pip install -r requirements.txt pyinstaller
+pyinstaller encodra.spec --noconfirm
+# Result: dist/Encodra/Encodra(.exe)
+```
+
+Official Windows/Linux builds are produced by GitHub Actions
+([`.github/workflows/build.yml`](.github/workflows/build.yml)) and attached to
+each [release](https://github.com/kxshira/Encodra/releases).
+
+## Project structure
 
 ```
-main.py            Entry point (python main.py)
+main.py              Entry point (python main.py)
 encodra/
-  app.py           Main window and application wiring
-  widgets.py       Drop zone and trim timeline widgets
-  worker.py        FFmpeg subprocess worker thread
-  media.py         ffprobe parsing, presets, command building
-  theme.py         Dark theme stylesheet
+  app.py             Main window and application wiring
+  widgets.py         Drop zone and trim timeline widgets
+  worker.py          FFmpeg subprocess worker thread
+  media.py           ffprobe parsing, presets, command building
+  theme.py           Dark theme stylesheet
+assets/              Screenshots
 tests/
-  test_media.py    Unit tests for command building (no Qt needed)
+  test_media.py      Unit tests for command building (no Qt needed)
+encodra.spec         PyInstaller build spec
+.github/workflows/   CI builds for Windows & Linux + releases
 ```
 
 Run the tests with:
@@ -159,82 +114,33 @@ Run the tests with:
 python -m unittest discover tests
 ```
 
----
+## Built with
 
-# Built With
+- [Python](https://www.python.org/) + [PyQt6](https://www.riverbankcomputing.com/software/pyqt/)
+- [FFmpeg](https://ffmpeg.org/) / FFprobe
 
-- Python
-- PyQt6
-- FFmpeg
-- FFprobe
-
----
-
-# Roadmap
-
-## Version 1.1
+## Roadmap
 
 - [ ] Batch file support
-- [ ] Better preset management
-- [ ] Hardware encoder detection
-- [ ] NVENC support improvements
-- [ ] AMD AMF support
-- [ ] Intel QuickSync support
-
-## Version 1.2
-
-- [ ] Theme customization
+- [ ] Hardware encoder detection (NVENC / AMF / QuickSync)
 - [ ] Thumbnail timeline
-- [ ] Better file queue
 - [ ] Recent files
-
-## Future
-
-- [ ] Plugin system
-- [ ] Automatic updates
+- [ ] Theme customization
 - [ ] Multi-language support
-- [ ] Portable version
 
----
-
-# Project Status
-
-Current release:
-
-**v1.0.0**
-
-This is the first public release of the project.
-
-Future updates will focus on improving performance, usability, and adding new encoding features.
-
----
-
-# Contributing
-
-This project is currently maintained by the author.
-
-Contributions are not being accepted at this time.
-
----
-
-# License
+## License
 
 Copyright © 2026 Kashira
 
-**All Rights Reserved**
-
-This software and its source code are protected by copyright.
-
-You may **not** copy, modify, redistribute, sublicense, publish, or use any part of this project without prior written permission from the author.
-
-Unauthorized use of this software or its source code is prohibited.
+**All Rights Reserved.** This software and its source code are protected by
+copyright. You may not copy, modify, redistribute, sublicense, publish, or use
+any part of this project without prior written permission from the author.
+See [LICENSE](LICENSE) for details.
 
 ---
 
 <div align="center">
 
-Made with ❤️ using Python and FFmpeg
-
-Version **1.0.0**
+Made by **Kashira** with Python and FFmpeg · Version **1.0.0**
 
 </div>
