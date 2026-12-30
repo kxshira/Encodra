@@ -1,6 +1,6 @@
 <div align="center">
 
-# video Encoder
+# Encodra
 
 **Modern FFmpeg GUI built with Python & PyQt6**
 
@@ -21,7 +21,7 @@ A fast, modern, and user-friendly desktop application for encoding, converting, 
 
 # Overview
 
-Video Encoder is a modern graphical interface for **FFmpeg** that focuses on usability while exposing many of FFmpeg's powerful features.
+Encodra is a modern graphical interface for **FFmpeg** that focuses on usability while exposing many of FFmpeg's powerful features.
 
 Instead of remembering long command-line arguments, you can configure everything through an intuitive interface and instantly preview the generated FFmpeg command.
 
@@ -116,13 +116,13 @@ This project was built using **Python** and **PyQt6**.
 Clone the repository
 
 ```bash
-git clone https://github.com/kxshira/video-encoder.git
+git clone https://github.com/kxshira/encodra.git
 ```
 
 Enter the project
 
 ```bash
-cd video-encoder
+cd encodra
 ```
 
 Install dependencies

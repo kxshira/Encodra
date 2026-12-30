@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+.DS_Store
+
+# Local media / encode outputs
+*.mp4
+*.mkv
+*.webm
+*.avi
+*.mov
+*.flv
+*.ts
+*.gif
+*.mp3
+*.flac
+*.ogg
+*.wav

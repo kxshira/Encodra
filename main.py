@@ -42,7 +42,7 @@ QWidget {
 }
 QGroupBox {
     border: 1px solid #21262d; border-radius: 8px; margin-top: 14px;
-    padding: 16px 12px 12px 12px; font-weight: 600; font-size: 12px;
+    padding: 14px 10px 10px 10px; font-weight: 600; font-size: 12px;
     text-transform: uppercase; letter-spacing: 0.8px; color: #58a6ff;
 }
 QGroupBox::title {
@@ -51,7 +51,7 @@ QGroupBox::title {
 }
 QComboBox {
     background-color: #161b22; border: 1px solid #30363d; border-radius: 6px;
-    padding: 7px 12px; color: #c9d1d9; min-height: 20px;
+    padding: 5px 10px; color: #c9d1d9; min-height: 18px;
 }
 QComboBox:hover { border-color: #58a6ff; }
 QComboBox::drop-down { border: none; width: 24px; }
@@ -65,13 +65,13 @@ QComboBox QAbstractItemView {
 }
 QSpinBox, QDoubleSpinBox, QLineEdit {
     background-color: #161b22; border: 1px solid #30363d; border-radius: 6px;
-    padding: 7px 12px; color: #c9d1d9; min-height: 20px;
+    padding: 5px 10px; color: #c9d1d9; min-height: 18px;
 }
 QSpinBox:hover, QDoubleSpinBox:hover, QLineEdit:hover { border-color: #58a6ff; }
 QSpinBox:focus, QDoubleSpinBox:focus, QLineEdit:focus { border-color: #58a6ff; outline: none; }
 QPushButton {
     background-color: #21262d; border: 1px solid #30363d; border-radius: 8px;
-    padding: 8px 18px; color: #c9d1d9; font-weight: 500; min-height: 18px;
+    padding: 7px 16px; color: #c9d1d9; font-weight: 500; min-height: 18px;
 }
 QPushButton:hover { background-color: #30363d; border-color: #58a6ff; }
 QPushButton:pressed { background-color: #0d1117; }
@@ -126,7 +126,7 @@ QCheckBox::indicator:checked { background-color: #1f6feb; border-color: #58a6ff;
 QCheckBox::indicator:hover { border-color: #58a6ff; }
 QTextEdit {
     background-color: #0d1117; border: 1px solid #21262d; border-radius: 8px;
-    padding: 10px; color: #7ee787;
+    padding: 6px 8px; color: #7ee787;
     font-family: 'Cascadia Code','Fira Code','Consolas',monospace;
     font-size: 12px; line-height: 1.5;
 }
@@ -135,7 +135,7 @@ QTabWidget::pane {
 }
 QTabBar::tab {
     background-color: transparent; border: 1px solid transparent; border-bottom: none;
-    padding: 10px 20px; margin-right: 2px; border-top-left-radius: 8px;
+    padding: 8px 18px; margin-right: 2px; border-top-left-radius: 8px;
     border-top-right-radius: 8px; color: #8b949e; font-weight: 500;
 }
 QTabBar::tab:hover { color: #c9d1d9; background-color: #161b22; }
@@ -160,7 +160,7 @@ QLabel#valueLabel {
     font-size: 13px; color: #58a6ff; font-weight: 600;
     font-family: 'Cascadia Code','Fira Code',monospace;
 }
-QLabel#statValue { font-size: 20px; font-weight: 700; color: #f0f6fc; }
+QLabel#statValue { font-size: 19px; min-height: 28px; font-weight: 700; color: #f0f6fc; }
 QLabel#statLabel {
     font-size: 11px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px;
 }
@@ -186,12 +186,13 @@ class DropZone(QFrame):
         super().__init__(parent)
         self.setObjectName("dropZone")
         self.setAcceptDrops(True)
-        self.setMinimumHeight(90)
+        self.setMinimumHeight(78)
         self._build_ui()
 
     def _build_ui(self):
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(20, 14, 20, 14)
+        layout.setContentsMargins(16, 10, 16, 10)
+        layout.setSpacing(4)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.icon_label = QLabel("📁")
         self.icon_label.setFont(QFont("Segoe UI Emoji", 28))
@@ -255,7 +256,7 @@ class TimelineWidget(QWidget):
         self.in_point = 0.0
         self.out_point = 0.0
         self._dragging = None
-        self.setFixedHeight(64)
+        self.setFixedHeight(52)
         self.setMinimumWidth(200)
         self.setMouseTracking(True)
 
@@ -583,7 +584,7 @@ PRESETS = {
 class EncoderApp(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("FFmpeg Encoder")
+        self.setWindowTitle("Encodra")
         self.setMinimumSize(1150, 860)
         self.resize(1250, 900)
         self.input_path = ""
@@ -600,12 +601,12 @@ class EncoderApp(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         root = QVBoxLayout(central)
-        root.setContentsMargins(16, 12, 16, 16)
-        root.setSpacing(10)
+        root.setContentsMargins(14, 10, 14, 12)
+        root.setSpacing(8)
 
         # ── Header ─────────────────────────────────────────────────
         hdr = QHBoxLayout()
-        hl = QLabel("FFmpeg Encoder")
+        hl = QLabel("Encodra")
         hl.setObjectName("headerLabel")
         hdr.addWidget(hl)
         hdr.addStretch()
@@ -623,13 +624,13 @@ class EncoderApp(QMainWindow):
         preview_frame = QFrame()
         preview_frame.setObjectName("previewFrame")
         pf_layout = QHBoxLayout(preview_frame)
-        pf_layout.setContentsMargins(12, 10, 12, 10)
-        pf_layout.setSpacing(14)
+        pf_layout.setContentsMargins(10, 8, 10, 8)
+        pf_layout.setSpacing(12)
 
         # Video widget / placeholder
         self.preview_stack = QStackedWidget()
-        self.preview_stack.setMinimumSize(380, 214)
-        self.preview_stack.setMaximumHeight(220)
+        self.preview_stack.setMinimumSize(340, 162)
+        self.preview_stack.setMaximumHeight(170)
 
         # Placeholder
         ph = QWidget()
@@ -678,7 +679,7 @@ class EncoderApp(QMainWindow):
         ctrl_widget = QWidget()
         ctrl_lay = QVBoxLayout(ctrl_widget)
         ctrl_lay.setContentsMargins(0, 0, 0, 0)
-        ctrl_lay.setSpacing(8)
+        ctrl_lay.setSpacing(6)
 
         # Playback controls
         pb_row = QHBoxLayout()
@@ -837,7 +838,7 @@ class EncoderApp(QMainWindow):
 
         info_group = QGroupBox("Source Info")
         ig = QGridLayout(info_group)
-        ig.setSpacing(5)
+        ig.setSpacing(4)
         labels = ["File:", "Duration:", "Video:", "Resolution:", "Audio:", "Size:"]
         self.info_vals = []
         for i, lbl in enumerate(labels):
@@ -873,8 +874,15 @@ class EncoderApp(QMainWindow):
         vs = QScrollArea()
         vs.setWidgetResizable(True)
         vw = QWidget()
-        vg = QVBoxLayout(vw)
-        vg.setSpacing(8)
+        vg = QHBoxLayout(vw)
+        vg.setContentsMargins(10, 8, 10, 8)
+        vg.setSpacing(10)
+        video_left = QVBoxLayout()
+        video_left.setSpacing(8)
+        video_right = QVBoxLayout()
+        video_right.setSpacing(8)
+        vg.addLayout(video_left, stretch=1)
+        vg.addLayout(video_right, stretch=1)
 
         vcg = QGroupBox("Video Codec")
         vcl = QGridLayout(vcg)
@@ -889,7 +897,7 @@ class EncoderApp(QMainWindow):
                                    "medium", "slow", "slower", "veryslow", "placebo"])
         self.preset_enc.setCurrentText("medium")
         vcl.addWidget(self.preset_enc, 1, 1)
-        vg.addWidget(vcg)
+        video_left.addWidget(vcg)
 
         qg = QGroupBox("Quality")
         ql = QGridLayout(qg)
@@ -919,7 +927,8 @@ class EncoderApp(QMainWindow):
         self.bitrate_spin.setEnabled(False)
         br.addWidget(self.bitrate_spin)
         ql.addLayout(br, 2, 1)
-        vg.addWidget(qg)
+        video_left.addWidget(qg)
+        video_left.addStretch()
 
         rg = QGroupBox("Resolution")
         rl2 = QGridLayout(rg)
@@ -947,7 +956,7 @@ class EncoderApp(QMainWindow):
         self.lanczos_check = QCheckBox("Use lanczos scaling filter")
         self.lanczos_check.setChecked(True)
         rl2.addWidget(self.lanczos_check, 2, 0, 1, 2)
-        vg.addWidget(rg)
+        video_right.addWidget(rg)
 
         fg = QGroupBox("Framerate")
         fl = QHBoxLayout(fg)
@@ -961,15 +970,15 @@ class EncoderApp(QMainWindow):
         self.cfps.hide()
         fl.addWidget(self.cfps)
         self.fps_combo.currentTextChanged.connect(lambda t: self.cfps.setVisible(t == "Custom"))
-        vg.addWidget(fg)
+        video_right.addWidget(fg)
 
         exg = QGroupBox("Extra Video Options")
         exl = QVBoxLayout(exg)
         self.extra_video = QLineEdit()
         self.extra_video.setPlaceholderText("e.g. -tune film -x264-params bframes=5")
         exl.addWidget(self.extra_video)
-        vg.addWidget(exg)
-        vg.addStretch()
+        video_right.addWidget(exg)
+        video_right.addStretch()
         vs.setWidget(vw)
         tabs.addTab(vs, "🎬  Video")
 
@@ -978,6 +987,7 @@ class EncoderApp(QMainWindow):
         ascroll.setWidgetResizable(True)
         aw = QWidget()
         ag = QVBoxLayout(aw)
+        ag.setContentsMargins(10, 8, 10, 8)
         ag.setSpacing(8)
         acg = QGroupBox("Audio Codec")
         acl = QGridLayout(acg)
@@ -1015,6 +1025,7 @@ class EncoderApp(QMainWindow):
         oscroll.setWidgetResizable(True)
         ow = QWidget()
         og = QVBoxLayout(ow)
+        og.setContentsMargins(10, 8, 10, 8)
         og.setSpacing(8)
         fmtg = QGroupBox("Container Format")
         fmtl = QGridLayout(fmtg)
@@ -1069,6 +1080,7 @@ class EncoderApp(QMainWindow):
         # ── Command Tab ───────────────────────────────────────────
         cw = QWidget()
         cl = QVBoxLayout(cw)
+        cl.setContentsMargins(10, 8, 10, 8)
         cl.setSpacing(8)
         cl.addWidget(QLabel("Generated FFmpeg Command"))
         self.cmd_text = QTextEdit()
@@ -1082,12 +1094,15 @@ class EncoderApp(QMainWindow):
         cl.addStretch()
         tabs.addTab(cw, "⌨️  Command")
 
-        rl.addWidget(tabs)
+        tabs.setMinimumHeight(342)
+        rl.addWidget(tabs, stretch=1)
 
         # ── Progress ──────────────────────────────────────────────
         pg = QGroupBox("Encoding Progress")
+        pg.setMaximumHeight(146)
         pgl = QVBoxLayout(pg)
-        pgl.setSpacing(6)
+        pgl.setContentsMargins(10, 4, 10, 8)
+        pgl.setSpacing(4)
         sr = QHBoxLayout()
         sr.setSpacing(16)
         self.s_pct = QLabel("0%")
@@ -1108,11 +1123,15 @@ class EncoderApp(QMainWindow):
         self.s_br.setMinimumWidth(85)
         for val, lbl in [(self.s_pct, "Progress"), (self.s_spd, "Speed"),
                           (self.s_eta, "ETA"), (self.s_br, "Bitrate")]:
+            val.setMinimumHeight(28)
             col = QVBoxLayout()
+            col.setContentsMargins(0, 0, 0, 0)
+            col.setSpacing(2)
             col.addWidget(val)
             la = QLabel(lbl)
             la.setObjectName("statLabel")
             la.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            la.setMinimumHeight(16)
             col.addWidget(la)
             sr.addLayout(col)
         pgl.addLayout(sr)
@@ -1136,14 +1155,17 @@ class EncoderApp(QMainWindow):
         self.q_btn.setEnabled(False)
         br2.addWidget(self.q_btn)
         pgl.addLayout(br2)
-        rl.addWidget(pg)
 
         # ── Log ───────────────────────────────────────────────────
         logg = QGroupBox("Log Output")
+        logg.setMaximumHeight(146)
         logl = QVBoxLayout(logg)
+        logl.setContentsMargins(10, 4, 10, 8)
+        logl.setSpacing(6)
         self.log = QTextEdit()
         self.log.setReadOnly(True)
-        self.log.setMaximumHeight(130)
+        self.log.setMinimumHeight(48)
+        self.log.setMaximumHeight(62)
         logl.addWidget(self.log)
         lr = QHBoxLayout()
         clr = QPushButton("Clear Log")
@@ -1154,12 +1176,16 @@ class EncoderApp(QMainWindow):
         self.q_label.setObjectName("subLabel")
         lr.addWidget(self.q_label)
         logl.addLayout(lr)
-        rl.addWidget(logg)
+        bottom_row = QHBoxLayout()
+        bottom_row.setSpacing(8)
+        bottom_row.addWidget(pg, stretch=2)
+        bottom_row.addWidget(logg, stretch=1)
+        rl.addLayout(bottom_row)
 
         splitter.addWidget(right_w)
         splitter.setStretchFactor(0, 0)
         splitter.setStretchFactor(1, 1)
-        root.addWidget(splitter)
+        root.addWidget(splitter, stretch=1)
 
         # ── Signal wiring for live command ────────────────────────
         for w in [self.vcodec_combo, self.preset_enc, self.quality_mode,
