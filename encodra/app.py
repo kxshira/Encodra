@@ -544,6 +544,17 @@ class EncoderApp(QMainWindow):
             checks.addWidget(c)
         checks.addStretch()
         eg.addLayout(checks, 1, 0, 1, 3)
+        self.keep_all_tracks = QCheckBox(
+            "Keep all tracks — copy audio, subtitles & fonts (MKV)")
+        self.keep_all_tracks.setChecked(True)
+        self.keep_all_tracks.setToolTip(
+            "MKV output only: keep every audio/subtitle track and font "
+            "attachment from the source, copied without re-encoding. "
+            "Overrides the Audio tab (unless audio is disabled).")
+        keep_row = QHBoxLayout()
+        keep_row.addWidget(self.keep_all_tracks)
+        keep_row.addStretch()
+        eg.addLayout(keep_row, 2, 0, 1, 3)
         self.adv_panel.addTab(ew, "Extra options")
 
         # Command tab
@@ -589,6 +600,7 @@ class EncoderApp(QMainWindow):
                    self.sr_combo, self.ch_combo, self.extra_audio,
                    self.format_combo, self.out_path, self.overwrite,
                    self.faststart, self.hwaccel, self.strip_meta,
+                   self.keep_all_tracks,
                    self.extra_global, self.cut_check, self.in_spin, self.out_spin]:
             if isinstance(w, QComboBox):
                 w.currentTextChanged.connect(self._update_cmd)
@@ -916,6 +928,7 @@ class EncoderApp(QMainWindow):
             "extra_audio": self.extra_audio.text(),
             "faststart": self.faststart.isChecked(),
             "strip_meta": self.strip_meta.isChecked(),
+            "keep_all_tracks": self.keep_all_tracks.isChecked(),
             "format": self.format_combo.currentText(),
             "output_path": self.out_path.text(),
         }

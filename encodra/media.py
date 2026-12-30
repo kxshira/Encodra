@@ -67,6 +67,21 @@ PRESETS = {
 }
 
 
+# ─── Speed labels ─────────────────────────────────────────────────────────────
+# The UI shows x264-style speed names for every codec; translate them to each
+# encoder's own numeric scale here. Lower = slower = better compression.
+# (libx264/libx265 take the names directly via -preset.)
+
+SVTAV1_PRESETS = {"placebo": 0, "veryslow": 2, "slower": 3, "slow": 4,
+                  "medium": 6, "fast": 8, "faster": 9, "veryfast": 10,
+                  "superfast": 11, "ultrafast": 12}
+AOM_CPU_USED = {"placebo": 0, "veryslow": 1, "slower": 2, "slow": 3,
+                "medium": 4, "fast": 5, "faster": 6, "veryfast": 7,
+                "superfast": 8, "ultrafast": 8}
+VP9_CPU_USED = {"placebo": 0, "veryslow": 0, "slower": 1, "slow": 1,
+                "medium": 2, "fast": 3, "faster": 3, "veryfast": 4,
+                "superfast": 5, "ultrafast": 5}
+
 
 def parse_ffmpeg_time(t: str) -> float:
     """Parse an FFmpeg HH:MM:SS.xx timestamp into seconds."""
@@ -112,8 +127,17 @@ def build_command(s: dict) -> list:
         if outp > inp:
             cmd.extend(["-ss", f"{inp:.3f}", "-to", f"{outp:.3f}"])
 
-    # Video
+    # Keep all tracks (MKV only): map every input stream and copy audio,
+    # subtitles and font attachments instead of dropping/transcoding them.
+    # No-op for other containers, where ASS subtitles/fonts would break muxing.
     vc = (s.get("vcodec") or "").split(" ")[0]
+    keep_all = (s.get("keep_all_tracks", True)
+                and (s.get("format") or "").lower() in ("mkv", "mka")
+                and vc != "none")
+    if keep_all:
+        cmd.extend(["-map", "0"])
+
+    # Video
     if vc not in ("copy", "none"):
         filters = []
         res_text = s.get("resolution", "source")
@@ -142,9 +166,19 @@ def build_command(s: dict) -> list:
         pr = s.get("preset", "")
         if vc in ("libx264", "libx265") and pr:
             cmd.extend(["-preset", pr])
+        elif vc == "libsvtav1" and pr in SVTAV1_PRESETS:
+            cmd.extend(["-preset", str(SVTAV1_PRESETS[pr])])
+        elif vc == "libaom-av1" and pr in AOM_CPU_USED:
+            cmd.extend(["-cpu-used", str(AOM_CPU_USED[pr])])
+        elif vc == "libvpx-vp9" and pr in VP9_CPU_USED:
+            cmd.extend(["-cpu-used", str(VP9_CPU_USED[pr])])
         qm = s.get("quality_mode", 0)
         if qm == 0:
             cmd.extend(["-crf", str(s.get("crf", 23))])
+            if vc in ("libaom-av1", "libvpx-vp9"):
+                # Without -b:v 0 these encoders do constrained quality,
+                # not true constant quality.
+                cmd.extend(["-b:v", "0"])
         elif qm == 1:
             cmd.extend(["-b:v", f"{s.get('bitrate')}k", "-pass", "1"])
         else:
@@ -155,9 +189,11 @@ def build_command(s: dict) -> list:
     else:
         cmd.extend(["-vn"])
 
-    # Audio
+    # Audio (keep-all-tracks copies it untouched, unless audio is disabled)
     ac = (s.get("acodec") or "").split(" ")[0]
-    if ac not in ("copy", "none"):
+    if keep_all and ac != "none":
+        cmd.extend(["-c:a", "copy"])
+    elif ac not in ("copy", "none"):
         cmd.extend(["-c:a", ac, "-b:a", f"{s.get('audio_bitrate')}k"])
         sr = s.get("sample_rate", "source")
         if sr != "source":
@@ -170,6 +206,10 @@ def build_command(s: dict) -> list:
         cmd.extend(["-c:a", "copy"])
     else:
         cmd.extend(["-an"])
+
+    if keep_all:
+        # Subtitles and font attachments, copied as-is.
+        cmd.extend(["-c:s", "copy", "-c:t", "copy"])
 
     if s.get("faststart") and s.get("format") in ("mp4", "mov"):
         cmd.extend(["-movflags", "+faststart"])
