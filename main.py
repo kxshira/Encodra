@@ -35,144 +35,133 @@ except ImportError:
 # ─── Theme ────────────────────────────────────────────────────────────────────
 
 DARK_STYLE = """
-QMainWindow { background-color: #0d1117; }
+QMainWindow { background-color: #101014; }
+QWidget#central { background-color: #101014; }
 QWidget {
-    background-color: #0d1117; color: #c9d1d9;
+    background-color: transparent; color: #ececf1;
     font-family: 'Segoe UI','Helvetica Neue',Arial,sans-serif; font-size: 13px;
 }
-QGroupBox {
-    border: 1px solid #21262d; border-radius: 8px; margin-top: 14px;
-    padding: 14px 10px 10px 10px; font-weight: 600; font-size: 12px;
-    text-transform: uppercase; letter-spacing: 0.8px; color: #58a6ff;
+QFrame#card {
+    background-color: #17171f; border: 1px solid #262633; border-radius: 14px;
 }
-QGroupBox::title {
-    subcontrol-origin: margin; left: 14px; padding: 0 6px;
-    background-color: #0d1117;
+QLabel#cardTitle {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #8f8fa3;
 }
-QComboBox {
-    background-color: #161b22; border: 1px solid #30363d; border-radius: 6px;
-    padding: 5px 10px; color: #c9d1d9; min-height: 18px;
+QLabel#headerLabel { font-size: 27px; font-weight: 800; color: #f4f4f8; }
+QLabel#subLabel { font-size: 12px; color: #9a9aae; }
+QLabel#fieldLabel { font-size: 12px; color: #b9b9c9; }
+QLabel#captionLabel { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; color: #77778c; }
+QLabel#valueLabel { font-size: 13px; color: #c4b5fd; font-weight: 700; }
+QLabel#infoValue { font-size: 12px; color: #ececf1; font-weight: 600; }
+QLabel#statValue { font-size: 18px; font-weight: 800; color: #f4f4f8; }
+QLabel#statLabel { font-size: 10px; color: #8f8fa3; letter-spacing: 0.8px; font-weight: 600; }
+QFrame#separator { background-color: #262633; max-height: 1px; }
+QFrame#dropZone {
+    background-color: #13131a; border: 2px dashed #34344a; border-radius: 12px;
 }
-QComboBox:hover { border-color: #58a6ff; }
+QFrame#previewFrame {
+    background-color: #08080c; border: 1px solid #262633; border-radius: 12px;
+}
+QComboBox, QSpinBox, QDoubleSpinBox, QLineEdit {
+    background-color: #1d1d28; border: 1px solid #2e2e3e; border-radius: 8px;
+    padding: 6px 10px; color: #ececf1; min-height: 20px;
+}
+QComboBox:hover, QSpinBox:hover, QDoubleSpinBox:hover, QLineEdit:hover { border-color: #4c4c66; }
+QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QLineEdit:focus { border-color: #8b7cf6; }
 QComboBox::drop-down { border: none; width: 24px; }
 QComboBox::down-arrow {
     image: none; border-left: 5px solid transparent;
-    border-right: 5px solid transparent; border-top: 6px solid #58a6ff; margin-right: 8px;
+    border-right: 5px solid transparent; border-top: 6px solid #a78bfa; margin-right: 8px;
 }
 QComboBox QAbstractItemView {
-    background-color: #161b22; border: 1px solid #30363d; border-radius: 6px;
-    selection-background-color: #1f6feb; color: #c9d1d9; outline: none;
+    background-color: #1d1d28; border: 1px solid #2e2e3e; border-radius: 8px;
+    selection-background-color: #6d5bd0; color: #ececf1; outline: none; padding: 4px;
 }
-QSpinBox, QDoubleSpinBox, QLineEdit {
-    background-color: #161b22; border: 1px solid #30363d; border-radius: 6px;
-    padding: 5px 10px; color: #c9d1d9; min-height: 18px;
+QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled, QLineEdit:disabled {
+    color: #5c5c70; background-color: #15151d;
 }
-QSpinBox:hover, QDoubleSpinBox:hover, QLineEdit:hover { border-color: #58a6ff; }
-QSpinBox:focus, QDoubleSpinBox:focus, QLineEdit:focus { border-color: #58a6ff; outline: none; }
 QPushButton {
-    background-color: #21262d; border: 1px solid #30363d; border-radius: 8px;
-    padding: 7px 16px; color: #c9d1d9; font-weight: 500; min-height: 18px;
+    background-color: #22222f; border: 1px solid #323244; border-radius: 9px;
+    padding: 8px 16px; color: #ececf1; font-weight: 600; min-height: 20px;
 }
-QPushButton:hover { background-color: #30363d; border-color: #58a6ff; }
-QPushButton:pressed { background-color: #0d1117; }
-QPushButton:disabled { background-color: #161b22; color: #484f58; border-color: #21262d; }
+QPushButton:hover { background-color: #2a2a3a; border-color: #4c4c66; }
+QPushButton:pressed { background-color: #1a1a24; }
+QPushButton:disabled { background-color: #17171f; color: #55556a; border-color: #262633; }
 QPushButton#primaryBtn {
-    background-color: #238636; border-color: #2ea043; color: #fff;
-    font-weight: 600; font-size: 14px; padding: 10px 28px;
+    background-color: #7c66e8; border: none; border-radius: 11px; color: #ffffff;
+    font-weight: 800; font-size: 15px; padding: 12px 28px; min-height: 26px;
 }
-QPushButton#primaryBtn:hover { background-color: #2ea043; border-color: #3fb950; }
-QPushButton#primaryBtn:disabled { background-color: #161b22; border-color: #21262d; color: #484f58; }
+QPushButton#primaryBtn:hover { background-color: #8b7cf6; }
+QPushButton#primaryBtn:disabled { background-color: #262633; color: #6b6b82; }
 QPushButton#dangerBtn {
-    background-color: #da3633; border-color: #f85149; color: #fff; font-weight: 600;
+    background-color: transparent; border: 1px solid #5b2b33; color: #fb8b9a; font-weight: 700;
 }
-QPushButton#dangerBtn:hover { background-color: #f85149; }
-QPushButton#dangerBtn:disabled { background-color: #161b22; border-color: #21262d; color: #484f58; }
+QPushButton#dangerBtn:hover { background-color: #3a1d24; border-color: #fb7185; }
+QPushButton#dangerBtn:disabled { color: #55556a; border-color: #262633; background-color: transparent; }
+QPushButton#ghostBtn {
+    background-color: transparent; border: none; color: #a78bfa;
+    font-weight: 700; padding: 6px 4px; text-align: left;
+}
+QPushButton#ghostBtn:hover { color: #c4b5fd; background-color: transparent; }
 QPushButton#iconBtn {
-    background-color: transparent; border: 1px solid #30363d; border-radius: 6px;
-    padding: 6px; min-width: 34px; max-width: 34px; min-height: 30px; max-height: 30px;
+    background-color: #1d1d28; border: 1px solid #2e2e3e; border-radius: 8px;
+    padding: 5px; min-width: 36px; max-width: 36px; min-height: 32px; max-height: 32px;
 }
-QPushButton#iconBtn:hover { background-color: #21262d; border-color: #58a6ff; }
+QPushButton#iconBtn:hover { background-color: #262636; border-color: #8b7cf6; }
 QPushButton#smallBtn {
-    background-color: #21262d; border: 1px solid #30363d; border-radius: 6px;
-    padding: 4px 10px; color: #c9d1d9; font-size: 11px; min-height: 14px;
+    background-color: #22222f; border: 1px solid #323244; border-radius: 7px;
+    padding: 4px 12px; color: #d6d6e2; font-size: 11px; font-weight: 600; min-height: 16px;
 }
-QPushButton#smallBtn:hover { background-color: #30363d; border-color: #58a6ff; }
+QPushButton#smallBtn:hover { border-color: #8b7cf6; }
+QPushButton#smallBtn:disabled { color: #55556a; }
 QPushButton#playBtn {
-    background-color: #1f6feb; border-color: #58a6ff; border-radius: 8px;
-    padding: 6px 16px; color: #fff; font-weight: 600; min-height: 18px;
+    background-color: #7c66e8; border: none; border-radius: 10px;
+    color: #ffffff; font-weight: 800; font-size: 15px;
 }
-QPushButton#playBtn:hover { background-color: #388bfd; }
+QPushButton#playBtn:hover { background-color: #8b7cf6; }
 QProgressBar {
-    background-color: #161b22; border: none; border-radius: 6px;
-    min-height: 10px; max-height: 10px; text-align: center;
-    color: #c9d1d9; font-size: 10px; font-weight: 600;
+    background-color: #22222f; border: none; border-radius: 5px;
+    min-height: 9px; max-height: 9px;
 }
-QProgressBar::chunk {
-    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #1f6feb,stop:0.5 #58a6ff,stop:1 #79c0ff);
-    border-radius: 6px;
-}
-QSlider::groove:horizontal { background: #161b22; height: 6px; border-radius: 3px; }
+QProgressBar::chunk { background-color: #8b7cf6; border-radius: 5px; }
+QSlider::groove:horizontal { background: #262636; height: 6px; border-radius: 3px; }
 QSlider::handle:horizontal {
-    background: #58a6ff; width: 16px; height: 16px; margin: -5px 0;
-    border-radius: 8px; border: 2px solid #0d1117;
+    background: #a78bfa; width: 16px; height: 16px; margin: -5px 0;
+    border-radius: 8px; border: 2px solid #101014;
 }
-QSlider::sub-page:horizontal { background: #1f6feb; border-radius: 3px; }
-QCheckBox { spacing: 8px; color: #c9d1d9; }
+QSlider::sub-page:horizontal { background: #7c66e8; border-radius: 3px; }
+QSlider:disabled::handle { background: #55556a; }
+QCheckBox { spacing: 8px; color: #d6d6e2; }
 QCheckBox::indicator {
-    width: 18px; height: 18px; border-radius: 4px;
-    border: 1px solid #30363d; background-color: #161b22;
+    width: 18px; height: 18px; border-radius: 5px;
+    border: 1px solid #3a3a4e; background-color: #1d1d28;
 }
-QCheckBox::indicator:checked { background-color: #1f6feb; border-color: #58a6ff; }
-QCheckBox::indicator:hover { border-color: #58a6ff; }
+QCheckBox::indicator:checked { background-color: #7c66e8; border-color: #8b7cf6; }
+QCheckBox::indicator:hover { border-color: #8b7cf6; }
+QCheckBox:disabled { color: #55556a; }
 QTextEdit {
-    background-color: #0d1117; border: 1px solid #21262d; border-radius: 8px;
-    padding: 6px 8px; color: #7ee787;
-    font-family: 'Cascadia Code','Fira Code','Consolas',monospace;
-    font-size: 12px; line-height: 1.5;
+    background-color: #111118; border: 1px solid #262633; border-radius: 10px;
+    padding: 8px 10px; color: #a9a9c0;
+    font-family: 'Cascadia Code','Fira Code','Consolas',monospace; font-size: 12px;
 }
 QTabWidget::pane {
-    border: 1px solid #21262d; border-radius: 8px; top: -1px; background-color: #0d1117;
+    border: 1px solid #262633; border-radius: 12px; top: -1px; background-color: #17171f;
 }
 QTabBar::tab {
-    background-color: transparent; border: 1px solid transparent; border-bottom: none;
-    padding: 8px 18px; margin-right: 2px; border-top-left-radius: 8px;
-    border-top-right-radius: 8px; color: #8b949e; font-weight: 500;
+    background-color: transparent; border: none; padding: 8px 16px;
+    margin-right: 4px; border-radius: 8px; color: #8f8fa3; font-weight: 600;
 }
-QTabBar::tab:hover { color: #c9d1d9; background-color: #161b22; }
-QTabBar::tab:selected {
-    background-color: #0d1117; border-color: #21262d; color: #58a6ff; font-weight: 600;
-}
+QTabBar::tab:hover { color: #ececf1; background-color: #1d1d28; }
+QTabBar::tab:selected { background-color: #262636; color: #c4b5fd; }
 QScrollArea { border: none; background-color: transparent; }
-QScrollBar:vertical { background: transparent; width: 8px; border-radius: 4px; }
-QScrollBar::handle:vertical { background: #30363d; border-radius: 4px; min-height: 30px; }
-QScrollBar::handle:vertical:hover { background: #484f58; }
+QScrollBar:vertical { background: transparent; width: 8px; }
+QScrollBar::handle:vertical { background: #323244; border-radius: 4px; min-height: 30px; }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
-QScrollBar:horizontal { background: transparent; height: 8px; border-radius: 4px; }
-QScrollBar::handle:horizontal { background: #30363d; border-radius: 4px; min-width: 30px; }
+QScrollBar:horizontal { background: transparent; height: 8px; }
+QScrollBar::handle:horizontal { background: #323244; border-radius: 4px; min-width: 30px; }
 QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
-QLabel#headerLabel { font-size: 22px; font-weight: 700; color: #f0f6fc; }
-QLabel#subLabel { font-size: 12px; color: #8b949e; }
-QLabel#sectionLabel {
-    font-size: 11px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.8px; color: #8b949e; margin-bottom: 6px;
-}
-QLabel#valueLabel {
-    font-size: 13px; color: #58a6ff; font-weight: 600;
-    font-family: 'Cascadia Code','Fira Code',monospace;
-}
-QLabel#statValue { font-size: 19px; min-height: 28px; font-weight: 700; color: #f0f6fc; }
-QLabel#statLabel {
-    font-size: 11px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px;
-}
-QFrame#separator { background-color: #21262d; max-height: 1px; }
-QFrame#dropZone {
-    background-color: #161b22; border: 2px dashed #30363d; border-radius: 12px;
-}
-QFrame#previewFrame {
-    background-color: #010409; border: 1px solid #21262d; border-radius: 10px;
-}
 QToolTip {
-    background-color: #161b22; color: #c9d1d9; border: 1px solid #30363d;
+    background-color: #1d1d28; color: #ececf1; border: 1px solid #323244;
     border-radius: 6px; padding: 6px 10px; font-size: 12px;
 }
 """
@@ -201,19 +190,19 @@ class DropZone(QFrame):
         self.title_label = QLabel("Drop media files here")
         self.title_label.setFont(QFont("Segoe UI", 13, QFont.Weight.Bold))
         self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.title_label.setStyleSheet("color: #c9d1d9;")
+        self.title_label.setStyleSheet("color: #ececf1;")
         layout.addWidget(self.title_label)
         self.file_label = QLabel("")
         self.file_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.file_label.setWordWrap(True)
-        self.file_label.setStyleSheet("color: #58a6ff; font-size: 12px; margin-top: 4px;")
+        self.file_label.setStyleSheet("color: #a78bfa; font-size: 12px; margin-top: 4px;")
         layout.addWidget(self.file_label)
 
     def dragEnterEvent(self, event: QDragEnterEvent):
         if event.mimeData().hasUrls():
             self.setStyleSheet(self.styleSheet().replace(
-                "border: 2px dashed #30363d", "border: 2px dashed #58a6ff"
-            ).replace("background-color: #161b22", "background-color: #1f6feb11"))
+                "border: 2px dashed #34344a", "border: 2px dashed #8b7cf6"
+            ).replace("background-color: #13131a", "background-color: #7c66e822"))
             event.acceptProposedAction()
 
     def dragLeaveEvent(self, event):
@@ -597,63 +586,122 @@ class EncoderApp(QMainWindow):
     def _apply_style(self):
         self.setStyleSheet(DARK_STYLE)
 
+    # ── UI helpers ────────────────────────────────────────────────────
+    def _card(self, title):
+        frame = QFrame()
+        frame.setObjectName("card")
+        lay = QVBoxLayout(frame)
+        lay.setContentsMargins(18, 13, 18, 14)
+        lay.setSpacing(8)
+        t = QLabel(title)
+        t.setObjectName("cardTitle")
+        lay.addWidget(t)
+        return frame, lay
+
+    def _field(self, label, widget):
+        row = QHBoxLayout()
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(12)
+        la = QLabel(label)
+        la.setObjectName("fieldLabel")
+        la.setFixedWidth(92)
+        row.addWidget(la, alignment=Qt.AlignmentFlag.AlignVCenter)
+        row.addWidget(widget, stretch=1)
+        return row
+
     def _build_ui(self):
         central = QWidget()
+        central.setObjectName("central")
         self.setCentralWidget(central)
         root = QVBoxLayout(central)
-        root.setContentsMargins(14, 10, 14, 12)
-        root.setSpacing(8)
+        root.setContentsMargins(20, 16, 20, 16)
+        root.setSpacing(14)
 
         # ── Header ─────────────────────────────────────────────────
         hdr = QHBoxLayout()
+        hdr.setSpacing(12)
+        title_col = QVBoxLayout()
+        title_col.setSpacing(0)
         hl = QLabel("Encodra")
         hl.setObjectName("headerLabel")
-        hdr.addWidget(hl)
+        title_col.addWidget(hl)
+        sub = QLabel("Encode video, simply.")
+        sub.setObjectName("subLabel")
+        title_col.addWidget(sub)
+        hdr.addLayout(title_col)
         hdr.addStretch()
         self.ff_label = QLabel("FFmpeg: checking...")
         self.ff_label.setObjectName("subLabel")
-        hdr.addWidget(self.ff_label)
+        hdr.addWidget(self.ff_label, alignment=Qt.AlignmentFlag.AlignBottom)
         root.addLayout(hdr)
 
-        sep = QFrame()
-        sep.setObjectName("separator")
-        sep.setFrameShape(QFrame.Shape.HLine)
-        root.addWidget(sep)
+        # ── Body: left flow / right settings ───────────────────────
+        body = QHBoxLayout()
+        body.setSpacing(16)
+        root.addLayout(body, stretch=1)
 
-        # ── Preview Section (top) ──────────────────────────────────
+        left = QVBoxLayout()
+        left.setSpacing(12)
+        body.addLayout(left, stretch=1)
+
+        # Source card
+        src_card, src = self._card("1 · SOURCE")
+        self.drop_zone = DropZone()
+        self.drop_zone.setMinimumHeight(92)
+        self.drop_zone.fileDropped.connect(self._on_file_dropped)
+        src.addWidget(self.drop_zone)
+        browse_row = QHBoxLayout()
+        browse_btn = QPushButton("Browse files…")
+        browse_btn.clicked.connect(self._browse_file)
+        browse_row.addWidget(browse_btn)
+        browse_row.addStretch()
+        src.addLayout(browse_row)
+        info_grid = QGridLayout()
+        info_grid.setHorizontalSpacing(18)
+        info_grid.setVerticalSpacing(8)
+        self.info_vals = []
+        captions = ["FILE", "DURATION", "VIDEO", "RESOLUTION", "AUDIO", "SIZE"]
+        for i, cap in enumerate(captions):
+            cell = QVBoxLayout()
+            cell.setSpacing(1)
+            c = QLabel(cap)
+            c.setObjectName("captionLabel")
+            cell.addWidget(c)
+            v = QLabel("—")
+            v.setObjectName("infoValue")
+            v.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+            v.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            cell.addWidget(v)
+            info_grid.addLayout(cell, i // 3, i % 3)
+            self.info_vals.append(v)
+        src.addLayout(info_grid)
+        left.addWidget(src_card)
+
+        # Preview & trim card
+        prev_card, prev = self._card("2 · PREVIEW & TRIM")
         preview_frame = QFrame()
         preview_frame.setObjectName("previewFrame")
-        pf_layout = QHBoxLayout(preview_frame)
-        pf_layout.setContentsMargins(10, 8, 10, 8)
-        pf_layout.setSpacing(12)
-
-        # Video widget / placeholder
+        pf_layout = QVBoxLayout(preview_frame)
+        pf_layout.setContentsMargins(6, 6, 6, 6)
         self.preview_stack = QStackedWidget()
-        self.preview_stack.setMinimumSize(340, 162)
-        self.preview_stack.setMaximumHeight(170)
-
-        # Placeholder
+        self.preview_stack.setMinimumHeight(150)
         ph = QWidget()
-        ph.setStyleSheet("background-color: #010409;")
+        ph.setStyleSheet("background-color: #08080c; border-radius: 10px;")
         ph_l = QVBoxLayout(ph)
         ph_l.setAlignment(Qt.AlignmentFlag.AlignCenter)
         ph_icon = QLabel("🎬")
-        ph_icon.setFont(QFont("Segoe UI Emoji", 36))
+        ph_icon.setFont(QFont("Segoe UI Emoji", 34))
         ph_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        ph_icon.setStyleSheet("color: #21262d;")
         ph_l.addWidget(ph_icon)
-        ph_txt = QLabel("Video Preview")
+        ph_txt = QLabel("Your video will appear here")
         ph_txt.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        ph_txt.setStyleSheet("color: #30363d; font-size: 13px;")
+        ph_txt.setStyleSheet("color: #55556a; font-size: 13px;")
         ph_l.addWidget(ph_txt)
         self.preview_stack.addWidget(ph)
-
-        # Actual video widget
         if HAS_MULTIMEDIA:
             self.video_widget = QVideoWidget()
             self.video_widget.setStyleSheet("background-color: #000;")
             self.preview_stack.addWidget(self.video_widget)
-
             self.player = QMediaPlayer()
             self.audio_out = QAudioOutput()
             self.player.setAudioOutput(self.audio_out)
@@ -664,528 +712,411 @@ class EncoderApp(QMainWindow):
             self.player = None
             self.video_widget = None
             no_mm = QWidget()
-            no_mm.setStyleSheet("background-color: #010409;")
+            no_mm.setStyleSheet("background-color: #08080c;")
             nol = QVBoxLayout(no_mm)
             nol.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            nol_txt = QLabel("⚠ PyQt6-Multimedia not available\nInstall: pip install PyQt6[speech]")
+            nol_txt = QLabel("⚠ PyQt6-Multimedia not available")
             nol_txt.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            nol_txt.setStyleSheet("color: #484f58; font-size: 12px;")
+            nol_txt.setStyleSheet("color: #77778c; font-size: 12px;")
             nol.addWidget(nol_txt)
             self.preview_stack.addWidget(no_mm)
+        pf_layout.addWidget(self.preview_stack)
+        prev.addWidget(preview_frame, stretch=1)
 
-        pf_layout.addWidget(self.preview_stack, stretch=0)
-
-        # Right side: controls + cut
-        ctrl_widget = QWidget()
-        ctrl_lay = QVBoxLayout(ctrl_widget)
-        ctrl_lay.setContentsMargins(0, 0, 0, 0)
-        ctrl_lay.setSpacing(6)
-
-        # Playback controls
+        # Transport row
         pb_row = QHBoxLayout()
-        pb_row.setSpacing(4)
+        pb_row.setSpacing(6)
         self.btn_skip_in = QPushButton("⏮")
         self.btn_skip_in.setObjectName("iconBtn")
         self.btn_skip_in.setToolTip("Skip to In point")
         self.btn_skip_in.clicked.connect(self._skip_to_in)
-        pb_row.addWidget(self.btn_skip_in)
-
         self.btn_back = QPushButton("◀◀")
         self.btn_back.setObjectName("iconBtn")
         self.btn_back.setToolTip("Back 5 seconds")
         self.btn_back.clicked.connect(lambda: self._seek_rel(-5))
-        pb_row.addWidget(self.btn_back)
-
         self.btn_play = QPushButton("▶")
         self.btn_play.setObjectName("playBtn")
-        self.btn_play.setFixedSize(44, 34)
+        self.btn_play.setFixedSize(52, 36)
         self.btn_play.setToolTip("Play / Pause (Space)")
         self.btn_play.clicked.connect(self._toggle_play)
-        pb_row.addWidget(self.btn_play)
-
         self.btn_fwd = QPushButton("▶▶")
         self.btn_fwd.setObjectName("iconBtn")
         self.btn_fwd.setToolTip("Forward 5 seconds")
         self.btn_fwd.clicked.connect(lambda: self._seek_rel(5))
-        pb_row.addWidget(self.btn_fwd)
-
         self.btn_skip_out = QPushButton("⏭")
         self.btn_skip_out.setObjectName("iconBtn")
         self.btn_skip_out.setToolTip("Skip to Out point")
         self.btn_skip_out.clicked.connect(self._skip_to_out)
-        pb_row.addWidget(self.btn_skip_out)
-
         self.btn_stop = QPushButton("⏹")
         self.btn_stop.setObjectName("iconBtn")
         self.btn_stop.setToolTip("Stop")
         self.btn_stop.clicked.connect(self._stop_play)
-        pb_row.addWidget(self.btn_stop)
-
-        ctrl_lay.addLayout(pb_row)
-
-        # Time display
+        for b in [self.btn_skip_in, self.btn_back, self.btn_play,
+                  self.btn_fwd, self.btn_skip_out, self.btn_stop]:
+            pb_row.addWidget(b)
+        pb_row.addSpacing(14)
         self.time_label = QLabel("00:00.00 / 00:00.00")
         self.time_label.setObjectName("valueLabel")
-        self.time_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        ctrl_lay.addWidget(self.time_label)
-
-        # Volume
-        vol_row = QHBoxLayout()
-        vol_row.setSpacing(6)
-        vol_row.addWidget(QLabel("🔊"))
+        pb_row.addWidget(self.time_label)
+        pb_row.addStretch()
+        pb_row.addWidget(QLabel("🔊"))
         self.vol_slider = QSlider(Qt.Orientation.Horizontal)
         self.vol_slider.setRange(0, 100)
         self.vol_slider.setValue(80)
-        self.vol_slider.setMaximumWidth(140)
+        self.vol_slider.setFixedWidth(110)
         self.vol_slider.valueChanged.connect(self._set_volume)
-        vol_row.addWidget(self.vol_slider)
-        vol_row.addStretch()
-        ctrl_lay.addLayout(vol_row)
+        pb_row.addWidget(self.vol_slider)
+        prev.addLayout(pb_row)
 
-        # Separator
-        sep2 = QFrame()
-        sep2.setObjectName("separator")
-        sep2.setFrameShape(QFrame.Shape.HLine)
-        ctrl_lay.addWidget(sep2)
+        self.timeline = TimelineWidget()
+        self.timeline.position_changed.connect(self._on_timeline_seek)
+        self.timeline.in_changed.connect(self._on_timeline_in)
+        self.timeline.out_changed.connect(self._on_timeline_out)
+        prev.addWidget(self.timeline)
 
-        # Cut controls
-        self.cut_check = QCheckBox(" ✂  Enable Cut / Trim")
+        # Trim row (one calm line)
+        trim_row = QHBoxLayout()
+        trim_row.setSpacing(8)
+        self.cut_check = QCheckBox("Trim")
         self.cut_check.toggled.connect(self._on_cut_toggle)
-        ctrl_lay.addWidget(self.cut_check)
-
-        cut_grid = QGridLayout()
-        cut_grid.setSpacing(6)
-        cut_grid.setContentsMargins(8, 0, 0, 0)
-
-        cut_grid.addWidget(QLabel("In:"), 0, 0)
+        trim_row.addWidget(self.cut_check)
+        trim_row.addSpacing(6)
+        trim_row.addWidget(QLabel("In"))
         self.in_spin = QDoubleSpinBox()
         self.in_spin.setRange(0, 99999)
         self.in_spin.setDecimals(3)
         self.in_spin.setSuffix(" s")
         self.in_spin.setSingleStep(0.1)
+        self.in_spin.setFixedWidth(112)
         self.in_spin.valueChanged.connect(self._on_in_spin)
-        cut_grid.addWidget(self.in_spin, 0, 1)
-
+        trim_row.addWidget(self.in_spin)
         self.btn_set_in = QPushButton("Set")
         self.btn_set_in.setObjectName("smallBtn")
         self.btn_set_in.setToolTip("Set In point at current position (I)")
         self.btn_set_in.clicked.connect(self._set_in_at_pos)
-        cut_grid.addWidget(self.btn_set_in, 0, 2)
-
-        cut_grid.addWidget(QLabel("Out:"), 1, 0)
+        trim_row.addWidget(self.btn_set_in)
+        trim_row.addSpacing(8)
+        trim_row.addWidget(QLabel("Out"))
         self.out_spin = QDoubleSpinBox()
         self.out_spin.setRange(0, 99999)
         self.out_spin.setDecimals(3)
         self.out_spin.setSuffix(" s")
         self.out_spin.setSingleStep(0.1)
+        self.out_spin.setFixedWidth(112)
         self.out_spin.valueChanged.connect(self._on_out_spin)
-        cut_grid.addWidget(self.out_spin, 1, 1)
-
+        trim_row.addWidget(self.out_spin)
         self.btn_set_out = QPushButton("Set")
         self.btn_set_out.setObjectName("smallBtn")
         self.btn_set_out.setToolTip("Set Out point at current position (O)")
         self.btn_set_out.clicked.connect(self._set_out_at_pos)
-        cut_grid.addWidget(self.btn_set_out, 1, 2)
-
-        cut_grid.addWidget(QLabel("Duration:"), 2, 0)
+        trim_row.addWidget(self.btn_set_out)
+        trim_row.addSpacing(8)
         self.cut_dur_label = QLabel("—")
         self.cut_dur_label.setObjectName("valueLabel")
-        cut_grid.addWidget(self.cut_dur_label, 2, 1, 1, 2)
-
+        trim_row.addWidget(self.cut_dur_label)
+        trim_row.addStretch()
         self.btn_reset_cut = QPushButton("Reset")
         self.btn_reset_cut.setObjectName("smallBtn")
         self.btn_reset_cut.clicked.connect(self._reset_cut)
-        cut_grid.addWidget(self.btn_reset_cut, 0, 3, 2, 1)
-
+        trim_row.addWidget(self.btn_reset_cut)
         self.cut_widgets = [self.in_spin, self.out_spin, self.btn_set_in,
                             self.btn_set_out, self.cut_dur_label, self.btn_reset_cut]
         for w in self.cut_widgets:
             w.setEnabled(False)
+        prev.addLayout(trim_row)
+        left.addWidget(prev_card, stretch=1)
 
-        ctrl_lay.addLayout(cut_grid)
-        ctrl_lay.addStretch()
+        # ── Right column: encode essentials ────────────────────────
+        right = QVBoxLayout()
+        right.setSpacing(12)
+        right_w = QWidget()
+        right_w.setFixedWidth(408)
+        right_w.setLayout(right)
+        body.addWidget(right_w)
 
-        pf_layout.addWidget(ctrl_widget, stretch=1)
-        root.addWidget(preview_frame)
-
-        # ── Timeline ───────────────────────────────────────────────
-        self.timeline = TimelineWidget()
-        self.timeline.position_changed.connect(self._on_timeline_seek)
-        self.timeline.in_changed.connect(self._on_timeline_in)
-        self.timeline.out_changed.connect(self._on_timeline_out)
-        root.addWidget(self.timeline)
-
-        # ── Main Splitter ──────────────────────────────────────────
-        splitter = QSplitter(Qt.Orientation.Horizontal)
-        splitter.setHandleWidth(2)
-        splitter.setStyleSheet("QSplitter::handle { background: #21262d; }")
-
-        # LEFT
-        left = QWidget()
-        left.setMaximumWidth(340)
-        left.setMinimumWidth(280)
-        ll = QVBoxLayout(left)
-        ll.setContentsMargins(0, 0, 0, 0)
-        ll.setSpacing(8)
-
-        self.drop_zone = DropZone()
-        self.drop_zone.fileDropped.connect(self._on_file_dropped)
-        ll.addWidget(self.drop_zone)
-
-        browse_btn = QPushButton("📂  Browse Files")
-        browse_btn.clicked.connect(self._browse_file)
-        ll.addWidget(browse_btn)
-
-        info_group = QGroupBox("Source Info")
-        ig = QGridLayout(info_group)
-        ig.setSpacing(4)
-        labels = ["File:", "Duration:", "Video:", "Resolution:", "Audio:", "Size:"]
-        self.info_vals = []
-        for i, lbl in enumerate(labels):
-            la = QLabel(lbl)
-            la.setObjectName("sectionLabel")
-            v = QLabel("—")
-            v.setObjectName("valueLabel")
-            v.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-            ig.addWidget(la, i, 0)
-            ig.addWidget(v, i, 1)
-            self.info_vals.append(v)
-        ll.addWidget(info_group)
-
-        preset_group = QGroupBox("Presets")
-        pl = QVBoxLayout(preset_group)
+        enc_card, enc = self._card("3 · ENCODE")
         self.preset_combo = QComboBox()
         self.preset_combo.addItems(PRESETS.keys())
         self.preset_combo.currentTextChanged.connect(self._apply_preset)
-        pl.addWidget(self.preset_combo)
-        ll.addWidget(preset_group)
-        ll.addStretch()
-        splitter.addWidget(left)
-
-        # RIGHT
-        right_w = QWidget()
-        rl = QVBoxLayout(right_w)
-        rl.setContentsMargins(0, 0, 0, 0)
-        rl.setSpacing(8)
-
-        tabs = QTabWidget()
-
-        # ── Video Tab ─────────────────────────────────────────────
-        vs = QScrollArea()
-        vs.setWidgetResizable(True)
-        vw = QWidget()
-        vg = QHBoxLayout(vw)
-        vg.setContentsMargins(10, 8, 10, 8)
-        vg.setSpacing(10)
-        video_left = QVBoxLayout()
-        video_left.setSpacing(8)
-        video_right = QVBoxLayout()
-        video_right.setSpacing(8)
-        vg.addLayout(video_left, stretch=1)
-        vg.addLayout(video_right, stretch=1)
-
-        vcg = QGroupBox("Video Codec")
-        vcl = QGridLayout(vcg)
-        vcl.addWidget(QLabel("Codec:"), 0, 0)
+        enc.addLayout(self._field("Profile", self.preset_combo))
         self.vcodec_combo = QComboBox()
         self.vcodec_combo.addItems(["libx264 (H.264)", "libx265 (H.265/HEVC)", "libvpx-vp9 (VP9)",
                                      "libsvtav1 (AV1)", "libaom-av1 (AV1)", "copy (no re-encode)", "none (disable)"])
-        vcl.addWidget(self.vcodec_combo, 0, 1)
-        vcl.addWidget(QLabel("Preset:"), 1, 0)
-        self.preset_enc = QComboBox()
-        self.preset_enc.addItems(["ultrafast", "superfast", "veryfast", "faster", "fast",
-                                   "medium", "slow", "slower", "veryslow", "placebo"])
-        self.preset_enc.setCurrentText("medium")
-        vcl.addWidget(self.preset_enc, 1, 1)
-        video_left.addWidget(vcg)
-
-        qg = QGroupBox("Quality")
-        ql = QGridLayout(qg)
-        ql.addWidget(QLabel("Mode:"), 0, 0)
+        enc.addLayout(self._field("Codec", self.vcodec_combo))
         self.quality_mode = QComboBox()
         self.quality_mode.addItems(["CRF (Constant Quality)", "2-Pass Bitrate", "1-Pass Bitrate"])
         self.quality_mode.currentIndexChanged.connect(self._toggle_qmode)
-        ql.addWidget(self.quality_mode, 0, 1)
-        ql.addWidget(QLabel("CRF:"), 1, 0)
+        enc.addLayout(self._field("Quality", self.quality_mode))
         cr = QHBoxLayout()
+        cr.setContentsMargins(0, 0, 0, 0)
+        cr.setSpacing(10)
         self.crf_slider = QSlider(Qt.Orientation.Horizontal)
         self.crf_slider.setRange(0, 51)
         self.crf_slider.setValue(23)
+        self.crf_slider.setFixedHeight(24)
         self.crf_label = QLabel("23")
         self.crf_label.setObjectName("valueLabel")
-        self.crf_label.setMinimumWidth(28)
+        self.crf_label.setFixedWidth(30)
+        self.crf_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.crf_slider.valueChanged.connect(lambda v: self.crf_label.setText(str(v)))
-        cr.addWidget(self.crf_slider)
+        cr.addWidget(self.crf_slider, stretch=1, alignment=Qt.AlignmentFlag.AlignVCenter)
         cr.addWidget(self.crf_label)
-        ql.addLayout(cr, 1, 1)
-        ql.addWidget(QLabel("Bitrate:"), 2, 0)
-        br = QHBoxLayout()
+        cr_w = QWidget()
+        cr_w.setLayout(cr)
+        self.crf_field = QWidget()
+        self.crf_field.setLayout(self._field("CRF", cr_w))
+        self.crf_field.setFixedHeight(36)
+        enc.addWidget(self.crf_field)
         self.bitrate_spin = QSpinBox()
         self.bitrate_spin.setRange(100, 100000)
         self.bitrate_spin.setValue(5000)
         self.bitrate_spin.setSuffix(" kbps")
         self.bitrate_spin.setEnabled(False)
-        br.addWidget(self.bitrate_spin)
-        ql.addLayout(br, 2, 1)
-        video_left.addWidget(qg)
-        video_left.addStretch()
-
-        rg = QGroupBox("Resolution")
-        rl2 = QGridLayout(rg)
-        rl2.addWidget(QLabel("Scale:"), 0, 0)
+        self.bitrate_field = QWidget()
+        self.bitrate_field.setLayout(self._field("Bitrate", self.bitrate_spin))
+        self.bitrate_field.hide()
+        self.bitrate_field.setFixedHeight(36)
+        enc.addWidget(self.bitrate_field)
+        self.preset_enc = QComboBox()
+        self.preset_enc.addItems(["ultrafast", "superfast", "veryfast", "faster", "fast",
+                                   "medium", "slow", "slower", "veryslow", "placebo"])
+        self.preset_enc.setCurrentText("medium")
+        enc.addLayout(self._field("Speed", self.preset_enc))
         self.res_combo = QComboBox()
         self.res_combo.addItems(["source", "3840x2160 (4K)", "2560x1440 (2K)", "1920x1080 (FHD)",
                                   "1280x720 (HD)", "854x480 (SD)", "640x360", "480:-1 (GIF)", "Custom"])
         self.res_combo.currentTextChanged.connect(self._toggle_cres)
-        rl2.addWidget(self.res_combo, 0, 1)
+        enc.addLayout(self._field("Resolution", self.res_combo))
         self.cres_w = QWidget()
         crl = QHBoxLayout(self.cres_w)
         crl.setContentsMargins(0, 0, 0, 0)
-        crl.addWidget(QLabel("W:"))
+        crl.setSpacing(8)
+        crl.addWidget(QLabel("W"))
         self.cw = QSpinBox()
         self.cw.setRange(1, 7680)
         self.cw.setValue(1920)
-        crl.addWidget(self.cw)
-        crl.addWidget(QLabel("H:"))
+        crl.addWidget(self.cw, stretch=1)
+        crl.addWidget(QLabel("H"))
         self.ch = QSpinBox()
         self.ch.setRange(1, 4320)
         self.ch.setValue(1080)
-        crl.addWidget(self.ch)
+        crl.addWidget(self.ch, stretch=1)
         self.cres_w.hide()
-        rl2.addWidget(self.cres_w, 1, 0, 1, 2)
-        self.lanczos_check = QCheckBox("Use lanczos scaling filter")
-        self.lanczos_check.setChecked(True)
-        rl2.addWidget(self.lanczos_check, 2, 0, 1, 2)
-        video_right.addWidget(rg)
-
-        fg = QGroupBox("Framerate")
-        fl = QHBoxLayout(fg)
-        fl.addWidget(QLabel("FPS:"))
+        self.cres_w.setFixedHeight(36)
+        self.cres_field = QWidget()
+        self.cres_field.setLayout(self._field("", self.cres_w))
+        self.cres_field.setFixedHeight(36)
+        self.cres_field.hide()
+        enc.addWidget(self.cres_field)
+        fps_row = QHBoxLayout()
+        fps_row.setSpacing(8)
         self.fps_combo = QComboBox()
         self.fps_combo.addItems(["source", "60", "50", "30", "29.97", "25", "24", "23.976", "15", "Custom"])
-        fl.addWidget(self.fps_combo)
+        fps_row.addWidget(self.fps_combo, stretch=1)
         self.cfps = QDoubleSpinBox()
         self.cfps.setRange(1, 120)
         self.cfps.setValue(30)
         self.cfps.hide()
-        fl.addWidget(self.cfps)
+        fps_row.addWidget(self.cfps)
         self.fps_combo.currentTextChanged.connect(lambda t: self.cfps.setVisible(t == "Custom"))
-        video_right.addWidget(fg)
+        fps_w = QWidget()
+        fps_w.setLayout(fps_row)
+        fps_w.setFixedHeight(36)
+        enc.addLayout(self._field("Frame rate", fps_w))
+        self.lanczos_check = QCheckBox("Lanczos scaling")
+        self.lanczos_check.setChecked(True)
+        enc.addLayout(self._field("", self.lanczos_check))
+        right.addWidget(enc_card)
 
-        exg = QGroupBox("Extra Video Options")
-        exl = QVBoxLayout(exg)
-        self.extra_video = QLineEdit()
-        self.extra_video.setPlaceholderText("e.g. -tune film -x264-params bframes=5")
-        exl.addWidget(self.extra_video)
-        video_right.addWidget(exg)
-        video_right.addStretch()
-        vs.setWidget(vw)
-        tabs.addTab(vs, "🎬  Video")
-
-        # ── Audio Tab ─────────────────────────────────────────────
-        ascroll = QScrollArea()
-        ascroll.setWidgetResizable(True)
-        aw = QWidget()
-        ag = QVBoxLayout(aw)
-        ag.setContentsMargins(10, 8, 10, 8)
-        ag.setSpacing(8)
-        acg = QGroupBox("Audio Codec")
-        acl = QGridLayout(acg)
-        acl.addWidget(QLabel("Codec:"), 0, 0)
-        self.acodec_combo = QComboBox()
-        self.acodec_combo.addItems(["aac", "libmp3lame (MP3)", "libopus (Opus)", "flac",
-                                     "libvorbis (Vorbis)", "copy (no re-encode)", "none (disable)"])
-        acl.addWidget(self.acodec_combo, 0, 1)
-        acl.addWidget(QLabel("Bitrate:"), 1, 0)
-        self.audio_br = QComboBox()
-        self.audio_br.addItems(["64", "96", "128", "160", "192", "256", "320"])
-        self.audio_br.setCurrentText("128")
-        acl.addWidget(self.audio_br, 1, 1)
-        acl.addWidget(QLabel("Sample Rate:"), 2, 0)
-        self.sr_combo = QComboBox()
-        self.sr_combo.addItems(["source", "48000", "44100", "32000", "22050", "16000"])
-        acl.addWidget(self.sr_combo, 2, 1)
-        acl.addWidget(QLabel("Channels:"), 3, 0)
-        self.ch_combo = QComboBox()
-        self.ch_combo.addItems(["source", "2 (stereo)", "1 (mono)", "6 (5.1)"])
-        acl.addWidget(self.ch_combo, 3, 1)
-        ag.addWidget(acg)
-        aexg = QGroupBox("Extra Audio Options")
-        aexl = QVBoxLayout(aexg)
-        self.extra_audio = QLineEdit()
-        self.extra_audio.setPlaceholderText("e.g. -volume 1.5")
-        aexl.addWidget(self.extra_audio)
-        ag.addWidget(aexg)
-        ag.addStretch()
-        ascroll.setWidget(aw)
-        tabs.addTab(ascroll, "🎵  Audio")
-
-        # ── Output Tab ────────────────────────────────────────────
-        oscroll = QScrollArea()
-        oscroll.setWidgetResizable(True)
-        ow = QWidget()
-        og = QVBoxLayout(ow)
-        og.setContentsMargins(10, 8, 10, 8)
-        og.setSpacing(8)
-        fmtg = QGroupBox("Container Format")
-        fmtl = QGridLayout(fmtg)
-        fmtl.addWidget(QLabel("Format:"), 0, 0)
+        # Output card
+        out_card, out = self._card("4 · OUTPUT & GO")
         self.format_combo = QComboBox()
         self.format_combo.addItems(["mp4", "mkv", "webm", "avi", "mov", "flv", "ts", "gif", "mp3", "flac", "ogg", "wav"])
-        fmtl.addWidget(self.format_combo, 0, 1)
-        og.addWidget(fmtg)
-
-        outg = QGroupBox("Output File")
-        outl = QVBoxLayout(outg)
+        out.addLayout(self._field("Format", self.format_combo))
         orow = QHBoxLayout()
+        orow.setSpacing(8)
         self.out_path = QLineEdit()
         self.out_path.setPlaceholderText("Auto-generated if empty")
-        orow.addWidget(self.out_path)
+        orow.addWidget(self.out_path, stretch=1)
         ob = QPushButton("📂")
         ob.setObjectName("iconBtn")
         ob.setToolTip("Browse output location")
         ob.clicked.connect(self._browse_output)
         orow.addWidget(ob)
-        outl.addLayout(orow)
+        orow_w = QWidget()
+        orow_w.setLayout(orow)
+        orow_w.setFixedHeight(36)
+        out.addLayout(self._field("File", orow_w))
         self.auto_name = QCheckBox("Auto-generate output filename")
         self.auto_name.setChecked(True)
         self.auto_name.toggled.connect(self._toggle_auto)
-        outl.addWidget(self.auto_name)
-        og.addWidget(outg)
-
-        glg = QGroupBox("Global Options")
-        gll = QVBoxLayout(glg)
-        self.overwrite = QCheckBox("Overwrite output without asking")
-        self.overwrite.setChecked(True)
-        gll.addWidget(self.overwrite)
-        self.faststart = QCheckBox("Add faststart flag (web streaming)")
-        self.faststart.setChecked(True)
-        gll.addWidget(self.faststart)
-        self.hwaccel = QCheckBox("Enable hardware acceleration (auto-detect)")
-        gll.addWidget(self.hwaccel)
-        self.strip_meta = QCheckBox("Strip all metadata")
-        gll.addWidget(self.strip_meta)
-        og.addWidget(glg)
-
-        gexg = QGroupBox("Extra Global Options")
-        gexl = QVBoxLayout(gexg)
-        self.extra_global = QLineEdit()
-        self.extra_global.setPlaceholderText("e.g. -threads 8")
-        gexl.addWidget(self.extra_global)
-        og.addWidget(gexg)
-        og.addStretch()
-        oscroll.setWidget(ow)
-        tabs.addTab(oscroll, "💾  Output")
-
-        # ── Command Tab ───────────────────────────────────────────
-        cw = QWidget()
-        cl = QVBoxLayout(cw)
-        cl.setContentsMargins(10, 8, 10, 8)
-        cl.setSpacing(8)
-        cl.addWidget(QLabel("Generated FFmpeg Command"))
-        self.cmd_text = QTextEdit()
-        self.cmd_text.setReadOnly(True)
-        self.cmd_text.setMaximumHeight(140)
-        self.cmd_text.setPlaceholderText("Configure settings to see the command...")
-        cl.addWidget(self.cmd_text)
-        cb = QPushButton("📋  Copy Command")
-        cb.clicked.connect(self._copy_cmd)
-        cl.addWidget(cb)
-        cl.addStretch()
-        tabs.addTab(cw, "⌨️  Command")
-
-        tabs.setMinimumHeight(342)
-        rl.addWidget(tabs, stretch=1)
-
-        # ── Progress ──────────────────────────────────────────────
-        pg = QGroupBox("Encoding Progress")
-        pg.setMaximumHeight(146)
-        pgl = QVBoxLayout(pg)
-        pgl.setContentsMargins(10, 4, 10, 8)
-        pgl.setSpacing(4)
-        sr = QHBoxLayout()
-        sr.setSpacing(16)
-        self.s_pct = QLabel("0%")
-        self.s_pct.setObjectName("statValue")
-        self.s_pct.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.s_pct.setMinimumWidth(65)
-        self.s_spd = QLabel("—")
-        self.s_spd.setObjectName("statValue")
-        self.s_spd.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.s_spd.setMinimumWidth(65)
-        self.s_eta = QLabel("—")
-        self.s_eta.setObjectName("statValue")
-        self.s_eta.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.s_eta.setMinimumWidth(65)
-        self.s_br = QLabel("—")
-        self.s_br.setObjectName("statValue")
-        self.s_br.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.s_br.setMinimumWidth(85)
-        for val, lbl in [(self.s_pct, "Progress"), (self.s_spd, "Speed"),
-                          (self.s_eta, "ETA"), (self.s_br, "Bitrate")]:
-            val.setMinimumHeight(28)
-            col = QVBoxLayout()
-            col.setContentsMargins(0, 0, 0, 0)
-            col.setSpacing(2)
-            col.addWidget(val)
-            la = QLabel(lbl)
-            la.setObjectName("statLabel")
-            la.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            la.setMinimumHeight(16)
-            col.addWidget(la)
-            sr.addLayout(col)
-        pgl.addLayout(sr)
-        self.pbar = QProgressBar()
-        self.pbar.setValue(0)
-        self.pbar.setTextVisible(False)
-        pgl.addWidget(self.pbar)
-        br2 = QHBoxLayout()
-        self.enc_btn = QPushButton("▶  Start Encoding")
+        out.addLayout(self._field("", self.auto_name))
+        go = out
+        go_card = out_card
+        self.enc_btn = QPushButton("▶   Start Encoding")
         self.enc_btn.setObjectName("primaryBtn")
         self.enc_btn.clicked.connect(self._start_enc)
         self.enc_btn.setEnabled(False)
-        br2.addWidget(self.enc_btn)
+        go.addWidget(self.enc_btn)
+        btn_row = QHBoxLayout()
+        btn_row.setSpacing(10)
         self.stop_btn = QPushButton("⏹  Stop")
         self.stop_btn.setObjectName("dangerBtn")
         self.stop_btn.clicked.connect(self._stop_enc)
         self.stop_btn.setEnabled(False)
-        br2.addWidget(self.stop_btn)
+        btn_row.addWidget(self.stop_btn, stretch=1)
         self.q_btn = QPushButton("➕  Queue")
         self.q_btn.clicked.connect(self._add_queue)
         self.q_btn.setEnabled(False)
-        br2.addWidget(self.q_btn)
-        pgl.addLayout(br2)
-
-        # ── Log ───────────────────────────────────────────────────
-        logg = QGroupBox("Log Output")
-        logg.setMaximumHeight(146)
-        logl = QVBoxLayout(logg)
-        logl.setContentsMargins(10, 4, 10, 8)
-        logl.setSpacing(6)
-        self.log = QTextEdit()
-        self.log.setReadOnly(True)
-        self.log.setMinimumHeight(48)
-        self.log.setMaximumHeight(62)
-        logl.addWidget(self.log)
-        lr = QHBoxLayout()
-        clr = QPushButton("Clear Log")
-        clr.clicked.connect(self.log.clear)
-        lr.addWidget(clr)
-        lr.addStretch()
+        btn_row.addWidget(self.q_btn, stretch=1)
+        go.addLayout(btn_row)
+        self.pbar = QProgressBar()
+        self.pbar.setValue(0)
+        self.pbar.setTextVisible(False)
+        go.addWidget(self.pbar)
+        stats = QHBoxLayout()
+        stats.setSpacing(8)
+        self.s_pct = QLabel("0%")
+        self.s_spd = QLabel("—")
+        self.s_eta = QLabel("—")
+        self.s_br = QLabel("—")
+        for val, lbl in [(self.s_pct, "PROGRESS"), (self.s_spd, "SPEED"),
+                          (self.s_eta, "ETA"), (self.s_br, "BITRATE")]:
+            val.setObjectName("statValue")
+            val.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            col = QVBoxLayout()
+            col.setSpacing(1)
+            col.addWidget(val)
+            la = QLabel(lbl)
+            la.setObjectName("statLabel")
+            la.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            col.addWidget(la)
+            stats.addLayout(col, stretch=1)
+        go.addLayout(stats)
         self.q_label = QLabel("Queue: 0 items")
         self.q_label.setObjectName("subLabel")
-        lr.addWidget(self.q_label)
-        logl.addLayout(lr)
-        bottom_row = QHBoxLayout()
-        bottom_row.setSpacing(8)
-        bottom_row.addWidget(pg, stretch=2)
-        bottom_row.addWidget(logg, stretch=1)
-        rl.addLayout(bottom_row)
+        self.q_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        go.addWidget(self.q_label)
+        right.addWidget(go_card)
+        right.addStretch()
 
-        splitter.addWidget(right_w)
-        splitter.setStretchFactor(0, 0)
-        splitter.setStretchFactor(1, 1)
-        root.addWidget(splitter, stretch=1)
+        # ── Advanced (collapsed by default) ────────────────────────
+        adv_row = QHBoxLayout()
+        self.adv_toggle = QPushButton("▸  Advanced options")
+        self.adv_toggle.setObjectName("ghostBtn")
+        self.adv_toggle.setCheckable(True)
+        self.adv_toggle.toggled.connect(self._toggle_advanced)
+        adv_row.addWidget(self.adv_toggle)
+        hint = QLabel("Audio · extra FFmpeg options · command · log")
+        hint.setObjectName("subLabel")
+        adv_row.addWidget(hint)
+        adv_row.addStretch()
+        root.addLayout(adv_row)
+
+        self.adv_panel = QTabWidget()
+        self.adv_panel.setFixedHeight(208)
+        self.adv_panel.hide()
+
+        # Audio tab
+        aw = QWidget()
+        ag = QGridLayout(aw)
+        ag.setContentsMargins(18, 14, 18, 14)
+        ag.setHorizontalSpacing(28)
+        ag.setVerticalSpacing(10)
+        self.acodec_combo = QComboBox()
+        self.acodec_combo.addItems(["aac", "libmp3lame (MP3)", "libopus (Opus)", "flac",
+                                     "libvorbis (Vorbis)", "copy (no re-encode)", "none (disable)"])
+        self.audio_br = QComboBox()
+        self.audio_br.addItems(["64", "96", "128", "160", "192", "256", "320"])
+        self.audio_br.setCurrentText("128")
+        self.sr_combo = QComboBox()
+        self.sr_combo.addItems(["source", "48000", "44100", "32000", "22050", "16000"])
+        self.ch_combo = QComboBox()
+        self.ch_combo.addItems(["source", "2 (stereo)", "1 (mono)", "6 (5.1)"])
+        for i, (lbl, w) in enumerate([("Codec", self.acodec_combo), ("Bitrate (kbps)", self.audio_br),
+                                       ("Sample rate", self.sr_combo), ("Channels", self.ch_combo)]):
+            cell = QVBoxLayout()
+            cell.setSpacing(6)
+            c = QLabel(lbl)
+            c.setObjectName("fieldLabel")
+            cell.addWidget(c)
+            cell.addWidget(w)
+            ag.addLayout(cell, i // 2, i % 2)
+        ag.setColumnStretch(0, 1)
+        ag.setColumnStretch(1, 1)
+        self.adv_panel.addTab(aw, "Audio")
+
+        # Extra options tab
+        ew = QWidget()
+        eg = QGridLayout(ew)
+        eg.setContentsMargins(18, 14, 18, 14)
+        eg.setHorizontalSpacing(28)
+        eg.setVerticalSpacing(10)
+        self.extra_video = QLineEdit()
+        self.extra_video.setPlaceholderText("e.g. -tune film -x264-params bframes=5")
+        self.extra_audio = QLineEdit()
+        self.extra_audio.setPlaceholderText("e.g. -volume 1.5")
+        self.extra_global = QLineEdit()
+        self.extra_global.setPlaceholderText("e.g. -threads 8")
+        for i, (lbl, w) in enumerate([("Extra video options", self.extra_video),
+                                       ("Extra audio options", self.extra_audio),
+                                       ("Extra global options", self.extra_global)]):
+            cell = QVBoxLayout()
+            cell.setSpacing(6)
+            c = QLabel(lbl)
+            c.setObjectName("fieldLabel")
+            cell.addWidget(c)
+            cell.addWidget(w)
+            eg.addLayout(cell, 0, i)
+            eg.setColumnStretch(i, 1)
+        checks = QHBoxLayout()
+        checks.setSpacing(28)
+        self.overwrite = QCheckBox("Overwrite output without asking")
+        self.overwrite.setChecked(True)
+        self.faststart = QCheckBox("Faststart (web streaming)")
+        self.faststart.setChecked(True)
+        self.hwaccel = QCheckBox("Hardware acceleration (auto)")
+        self.strip_meta = QCheckBox("Strip all metadata")
+        for c in [self.overwrite, self.faststart, self.hwaccel, self.strip_meta]:
+            checks.addWidget(c)
+        checks.addStretch()
+        eg.addLayout(checks, 1, 0, 1, 3)
+        self.adv_panel.addTab(ew, "Extra options")
+
+        # Command tab
+        cw2 = QWidget()
+        cl = QVBoxLayout(cw2)
+        cl.setContentsMargins(18, 14, 18, 14)
+        cl.setSpacing(10)
+        self.cmd_text = QTextEdit()
+        self.cmd_text.setReadOnly(True)
+        self.cmd_text.setPlaceholderText("Configure settings to see the command...")
+        cl.addWidget(self.cmd_text, stretch=1)
+        cb_row = QHBoxLayout()
+        cb = QPushButton("📋  Copy command")
+        cb.clicked.connect(self._copy_cmd)
+        cb_row.addWidget(cb)
+        cb_row.addStretch()
+        cl.addLayout(cb_row)
+        self.adv_panel.addTab(cw2, "Command")
+
+        # Log tab
+        lw = QWidget()
+        ll2 = QVBoxLayout(lw)
+        ll2.setContentsMargins(18, 14, 18, 14)
+        ll2.setSpacing(10)
+        self.log = QTextEdit()
+        self.log.setReadOnly(True)
+        ll2.addWidget(self.log, stretch=1)
+        clr_row = QHBoxLayout()
+        clr = QPushButton("Clear log")
+        clr.clicked.connect(self.log.clear)
+        clr_row.addWidget(clr)
+        clr_row.addStretch()
+        ll2.addLayout(clr_row)
+        self.adv_panel.addTab(lw, "Log")
+
+        root.addWidget(self.adv_panel)
 
         # ── Signal wiring for live command ────────────────────────
         for w in [self.vcodec_combo, self.preset_enc, self.quality_mode,
@@ -1207,9 +1138,16 @@ class EncoderApp(QMainWindow):
             elif isinstance(w, QLineEdit):
                 w.textChanged.connect(self._update_cmd)
 
-        QTimer.singleShot(500, self._check_ff)
+        for w in self.findChildren((QComboBox, QSpinBox, QDoubleSpinBox, QLineEdit)):
+            w.setFixedHeight(34)
 
-    # ── FFmpeg Check ──────────────────────────────────────────────────
+    def _toggle_advanced(self, on):
+        self.adv_panel.setVisible(on)
+        # Grow/shrink the window so the main flow never gets squeezed.
+        delta = 222 if on else -222
+        self.resize(self.width(), max(860, self.height() + delta))
+        self.adv_toggle.setText("▾  Advanced options" if on else "▸  Advanced options")
+
 
     def _check_ff(self):
         try:
@@ -1475,10 +1413,15 @@ class EncoderApp(QMainWindow):
         self.crf_slider.setEnabled(idx == 0)
         self.crf_label.setEnabled(idx == 0)
         self.bitrate_spin.setEnabled(idx != 0)
+        if hasattr(self, "crf_field"):
+            self.crf_field.setVisible(idx == 0)
+            self.bitrate_field.setVisible(idx != 0)
         self._update_cmd()
 
     def _toggle_cres(self, t):
         self.cres_w.setVisible(t == "Custom")
+        if hasattr(self, "cres_field"):
+            self.cres_field.setVisible(t == "Custom")
 
     # ── Command Builder ───────────────────────────────────────────────
 
